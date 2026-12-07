@@ -1,0 +1,67 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "OS: Run current shell script (Git Bash)",
+      "type": "process",
+      "command": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "args": ["${file}"],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "OS: Build FCFS",
+      "type": "process",
+      "command": "gcc",
+      "args": ["-Wall", "-o", "practical-12-fcfs.exe", "practical-12-fcfs.c"],
+      "options": {
+        "cwd": "${workspaceFolder}\\practical-12-fcfs-round-robin"
+      },
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "OS: Build Round Robin",
+      "type": "process",
+      "command": "gcc",
+      "args": ["-Wall", "-o", "practical-12-round-robin.exe", "practical-12-round-robin.c"],
+      "options": {
+        "cwd": "${workspaceFolder}\\practical-12-fcfs-round-robin"
+      },
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "OS: Build Bankers",
+      "type": "process",
+      "command": "gcc",
+      "args": ["-Wall", "-o", "practical-13-bankers.exe", "practical-13-bankers.c"],
+      "options": {
+        "cwd": "${workspaceFolder}\\practical-13-bankers"
+      },
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "OS: Build all C programs (Windows)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "OS: Build FCFS",
+        "OS: Build Round Robin",
+        "OS: Build Bankers"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
